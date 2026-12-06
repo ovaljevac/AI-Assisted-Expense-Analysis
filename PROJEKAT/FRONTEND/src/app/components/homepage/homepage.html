@@ -1,11 +1,10 @@
 <div class="homepage-wrapper">
   <section class="welcome-panel">
     <div class="hero-copy">
-      <span class="welcome-kicker"><span></span>VAŠ FINANSIJSKI RADNI PROSTOR</span>
-      <h1>Jasne finansije.<br /><span>Mirnije odluke.</span></h1>
+      <h1>Knjiga troškova koja sama podvuče ono što je važno.</h1>
       <p class="lead">
-        Troškovi, budžeti i poslovni uvidi na jednom mjestu. Manje vremena u tabelama, više kontrole
-        nad onim što je važno.
+        Unesite ili uvezite troškove, planirajte budžete po odjelima i pustite AI da označi
+        odstupanja prije nego što postanu problem.
       </p>
       <div class="hero-actions">
         @if (isAuthenticated) {
@@ -34,61 +33,64 @@
       @if (localAuth && !isAuthenticated) {
         <p class="local-access"><ui-icon name="check" />Lokalni pristup bez lozinke</p>
       }
-      <div class="hero-trust">
-        <span><ui-icon name="wallet" />Troškovi</span><span><ui-icon name="pie" />Budžeti</span
-        ><span><ui-icon name="sparkle" />AI uvidi</span>
-      </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="visual-caption">
-        <span class="visual-dot"></span>JEDAN PROSTOR. POTPUNA SLIKA.
+
+    <figure class="ledger" aria-label="Primjer: AI označava neuobičajeno visok trošak u mjesečnoj knjizi">
+      <figcaption class="ledger-head">
+        <strong>Troškovi, novembar 2026.</strong><span>Iznosi u KM</span>
+      </figcaption>
+      <table class="ledger-table">
+        <thead>
+          <tr><th scope="col">Datum</th><th scope="col">Opis</th><th scope="col">Odjel</th><th scope="col">Iznos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>03.11.</td><td>Zakup kancelarije</td><td>Uprava</td><td>2.400,00</td></tr>
+          <tr><td>07.11.</td><td>Google Ads kampanja</td><td>Marketing</td><td>1.150,00</td></tr>
+          <tr><td>12.11.</td><td>Laptopi, 3 kom</td><td>IT</td><td>4.890,00</td></tr>
+          <tr><td>14.11.</td><td>Catering za sastanak</td><td>Prodaja</td><td>380,00</td></tr>
+          <tr class="flagged">
+            <td>18.11.</td><td><mark>Google Ads kampanja</mark></td><td>Marketing</td><td><mark>5.920,00</mark></td>
+          </tr>
+          <tr><td>22.11.</td><td>Kancelarijski materijal</td><td>Uprava</td><td>214,50</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Ukupno</td><td>14.954,50</td></tr>
+        </tfoot>
+      </table>
+      <div class="margin-note">
+        <span class="note-icon"><ui-icon name="sparkle" /></span>
+        <p>
+          <strong>Pet puta više od prosjeka</strong>
+          Marketing obično troši oko 1.200 KM po kampanji. Provjerite ovaj unos.
+        </p>
       </div>
-      <div class="preview-card">
-        <div class="preview-heading">
-          <span class="mini-logo">AI</span><span>Finansijski pregled</span
-          ><span class="mini-menu">···</span>
-        </div>
-        <div class="preview-total">
-          <span>FINANSIJE POD KONTROLOM</span><strong>Šira slika.<br />Svaki detalj.</strong>
-        </div>
-        <div class="preview-bars">
-          <span></span><span></span><span></span><span></span><span></span><span></span
-          ><span></span>
-        </div>
-        <div class="preview-rule"></div>
-        <div class="preview-row">
-          <span class="preview-icon"><ui-icon name="wallet" /></span
-          ><span>Troškovi i aktivnosti<small>Sve što trebate, na jednom mjestu.</small></span
-          ><ui-icon name="check" />
-        </div>
-        <div class="preview-row">
-          <span class="preview-icon"><ui-icon name="pie" /></span
-          ><span>Planiranje budžeta<small>Jasan plan za naredni korak.</small></span
-          ><ui-icon name="check" />
-        </div>
-      </div>
-      <div class="floating-note">
-        <span><ui-icon name="sparkle" /></span>
-        <div><strong>Od podataka do odluke.</strong><small>Uz pametne poslovne uvide.</small></div>
-      </div>
-      <span class="visual-footnote">Dizajnirano za jasniji radni dan.</span>
-    </div>
+    </figure>
   </section>
+
   @if (errorMessage) {
     <p class="error-text" role="alert">{{ errorMessage }}</p>
   }
-  <section class="welcome-benefits">
+
+  <section class="welcome-benefits" aria-label="Šta aplikacija radi">
     <div>
-      <span>01</span><strong>Jednostavniji pregled</strong>
-      <p>Finansije koje razumijete na prvi pogled.</p>
+      <ui-icon name="grid" />
+      <strong>Pregled na prvi pogled</strong>
+      <p>Ukupni troškovi, kretanje po mjesecima i raspodjela po kategorijama i odjelima.</p>
     </div>
     <div>
-      <span>02</span><strong>Manje ručnog rada</strong>
-      <p>Uvezite podatke i nastavite gdje ste stali.</p>
+      <ui-icon name="upload" />
+      <strong>Uvoz bez prepisivanja</strong>
+      <p>CSV i Excel datoteke provjeravaju se prije upisa, pa greške ne završe u knjigama.</p>
     </div>
     <div>
-      <span>03</span><strong>Pametniji naredni korak</strong>
-      <p>Prepoznajte obrasce koji prave razliku.</p>
+      <ui-icon name="pie" />
+      <strong>Budžeti s odobrenjem</strong>
+      <p>Planovi po odjelima idu na odobrenje ili se vraćaju na doradu s komentarom.</p>
+    </div>
+    <div>
+      <ui-icon name="sparkle" />
+      <strong>AI koji objašnjava</strong>
+      <p>Anomalije, prijedlozi kategorija i sažeci, uz razlog zašto je nešto označeno.</p>
     </div>
   </section>
 </div>

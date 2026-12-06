@@ -51,7 +51,7 @@ export class HomeComponent implements OnInit {
   public dashboardTab: 'overview' | 'insights' = 'overview';
   public breakdownView: 'category' | 'department' = 'category';
   public trendMonths = 6;
-  public readonly chartColors = ['#32634d', '#8eac79', '#c2d5a8', '#cfb985', '#9fb4b5', '#b6bfae'];
+  public readonly chartColors = ['#2a3a9c', '#6f7fd1', '#b4bdea', '#d9a21b', '#8a90a6', '#d5d9e4'];
 
   public get activeBreakdown(): ExpenseBreakdown[] {
     return this.breakdownView === 'category' ? this.categoryBreakdown : this.departmentBreakdown;
@@ -70,7 +70,7 @@ export class HomeComponent implements OnInit {
       offset += item.percentage;
       return `${this.chartColors[index % this.chartColors.length]} ${start}% ${offset}%`;
     });
-    return slices.length ? `conic-gradient(${slices.join(',')})` : '#edf1e7';
+    return slices.length ? `conic-gradient(${slices.join(',')})` : '#e7e9f1';
   }
 
   public get recentExpenses(): Expense[] {

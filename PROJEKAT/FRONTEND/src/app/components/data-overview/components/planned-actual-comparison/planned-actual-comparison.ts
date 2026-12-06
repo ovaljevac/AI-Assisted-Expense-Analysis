@@ -42,7 +42,7 @@ export class PlannedActualComparisonComponent {
   ];
   public selectedGroupName = '';
   public isChartVisible = false;
-  private readonly chartColors = ['#1769ff', '#12b76a', '#f97316', '#7c3aed', '#06b6d4', '#ef4444'];
+  private readonly chartColors = ['#2a3a9c', '#d9a21b', '#6f7fd1', '#1d7a55', '#8a90a6', '#c2362b'];
 
   private readonly exchangeRatesToBam: Record<string, number> = {
     BAM: 1,
@@ -157,7 +157,7 @@ export class PlannedActualComparisonComponent {
 
   public get pieGradient(): string {
     let current = 0;
-    const colors = ['#1769ff', '#12b76a', '#f97316', '#7c3aed', '#06b6d4', '#ef4444'];
+    const colors = ['#2a3a9c', '#d9a21b', '#6f7fd1', '#1d7a55', '#8a90a6', '#c2362b'];
 
     if (!this.totalActualAmount) {
       return '#edf1f7';

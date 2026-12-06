@@ -35,9 +35,9 @@
 .dialog-eyebrow {
   margin: 0 0 6px;
   color: #c2410c;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
 }
 
@@ -68,10 +68,10 @@ h2 {
 .field-label {
   display: block;
   margin-bottom: 8px;
-  color: #4d5e53;
-  font-size: 13px;
+  color: #40496b;
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.04em;
 }
 
@@ -80,7 +80,7 @@ textarea {
   min-height: 120px;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid #d6d3d1;
+  border: 1px solid #cfd1d8;
   background: #ffffff;
   color: var(--ink);
   resize: vertical;
@@ -98,7 +98,7 @@ textarea:focus {
   min-height: 20px;
   margin: 8px 0 0;
   color: #b91c1c;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .dialog-actions {
@@ -123,7 +123,7 @@ button:disabled {
 }
 
 .secondary {
-  color: #4d5e53;
+  color: #40496b;
   background: #f3f4f6;
 }
 

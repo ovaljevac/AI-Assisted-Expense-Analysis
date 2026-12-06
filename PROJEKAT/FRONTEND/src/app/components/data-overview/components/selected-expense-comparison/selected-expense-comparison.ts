@@ -15,7 +15,7 @@ export class SelectedExpenseComparisonComponent {
   @Input() public expenses: DataOverviewExpense[] = [];
   @Output() public closePanel = new EventEmitter<void>();
   public chartType: ComparisonChartType = 'bar';
-  private readonly chartColors = ['#1769ff', '#12b76a', '#f97316', '#7c3aed', '#06b6d4', '#ef4444'];
+  private readonly chartColors = ['#2a3a9c', '#d9a21b', '#6f7fd1', '#1d7a55', '#8a90a6', '#c2362b'];
   public readonly chartTypes: Array<{ value: ComparisonChartType; label: string }> = [
     { value: 'bar', label: 'Stubičasti' },
     { value: 'pie', label: 'Kružni' },
