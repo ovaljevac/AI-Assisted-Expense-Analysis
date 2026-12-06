@@ -3,15 +3,15 @@
   gap: 14px;
   margin: 16px 0;
   padding: 16px;
-  border: 1px solid #c8d9b8;
+  border: 1px solid #b8bfd9;
   border-radius: 8px;
-  background: #fafbf7;
+  background: #f7f8fb;
 }
 
 .comparison-note {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .panel-heading {
@@ -29,12 +29,12 @@ h2 {
 
 .secondary-action {
   min-height: 38px;
-  border: 1px solid #dce2d7;
+  border: 1px solid #d7d9e2;
   border-radius: 8px;
   padding: 8px 12px;
-  color: #4d5e53;
+  color: #40496b;
   background: #ffffff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -53,7 +53,7 @@ h2 {
 .selection-count,
 .date-filter-group label {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -61,7 +61,7 @@ h2 {
   display: grid;
   gap: 4px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .date-filter-group label {
@@ -70,7 +70,7 @@ h2 {
 
 .date-filter-group input {
   height: 38px;
-  border: 1.5px solid #dce2d7;
+  border: 1.5px solid #d7d9e2;
   border-radius: 8px;
   padding: 0 12px;
 }
@@ -111,7 +111,7 @@ h2 {
 
 .comparison-summary span {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .comparison-summary strong {
@@ -139,10 +139,10 @@ h2 {
   gap: 6px;
   margin: 0 8px 8px 0;
   padding: 7px 9px;
-  border: 1px solid #dce2d7;
+  border: 1px solid #d7d9e2;
   border-radius: 8px;
   background: #ffffff;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -160,12 +160,12 @@ h2 {
 
 .chart-type-button {
   min-height: 34px;
-  border: 1px solid #dce2d7;
+  border: 1px solid #d7d9e2;
   border-radius: 8px;
   padding: 7px 10px;
   background: #ffffff;
-  color: #4d5e53;
-  font-size: 12px;
+  color: #40496b;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -210,7 +210,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 12px 10px 10px;
-  background: #f7f8f5;
+  background: #f5f6f8;
   cursor: pointer;
   transition:
     border-color 0.15s,
@@ -221,20 +221,20 @@ h2 {
 .vertical-chart-group:hover,
 .vertical-chart-group:focus-visible {
   border-color: var(--accent);
-  background: #f0f4e9;
+  background: #e9ebf4;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(23, 105, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(42, 58, 156, 0.1);
 }
 
 .vertical-chart-group.selected-chart-row {
   border-color: var(--accent);
   background: var(--accent-soft);
-  box-shadow: 0 0 0 3px rgba(23, 105, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(42, 58, 156, 0.12);
 }
 
 .vertical-chart-group.top-category-row {
-  background: #eef5e9;
-  border-color: #749b64;
+  background: #e9ebf5;
+  border-color: #606c9f;
 }
 
 .vertical-chart-group.low-category-row {
@@ -261,9 +261,9 @@ h2 {
 }
 
 .vertical-bar-wrap em {
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
-  color: #4d5e53;
+  color: #40496b;
   font-weight: 600;
   text-align: center;
   max-width: 44px;
@@ -273,7 +273,7 @@ h2 {
 }
 
 .bar-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -287,7 +287,7 @@ h2 {
 }
 
 .vertical-chart-group.top-category-row .category-bar-fill {
-  background: #749b64;
+  background: #606c9f;
 }
 
 .vertical-chart-group.low-category-row .category-bar-fill {
@@ -295,16 +295,16 @@ h2 {
 }
 
 .vertical-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  color: #4d5e53;
+  color: #40496b;
   text-align: center;
   line-height: 1.3;
   word-break: break-word;
 }
 
 .vertical-count {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   text-align: center;
 }
@@ -316,13 +316,13 @@ h2 {
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 8px;
-  border-top: 1px solid #edf0e9;
+  border-top: 1px solid #e9eaf0;
 }
 
 .vertical-chart-legend {
   display: flex;
   gap: 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   align-items: center;
 }
@@ -334,13 +334,13 @@ h2 {
 }
 
 .vertical-chart-total {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .vertical-chart-total strong {
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* ── Pie chart ── */
@@ -372,8 +372,8 @@ h2 {
   border-radius: 8px;
   padding: 8px 10px;
   background: #ffffff;
-  color: #4d5e53;
-  font-size: 13px;
+  color: #40496b;
+  font-size: 14px;
   text-align: left;
   cursor: pointer;
 }
@@ -410,7 +410,7 @@ h2 {
 
 .top-category-row td,
 .top-category-row {
-  background: #eef5e9;
+  background: #e9ebf5;
 }
 
 .low-category-row td,
@@ -445,7 +445,7 @@ h2 {
 .group-expense-heading p {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .group-expense-table table {
@@ -459,7 +459,7 @@ h2 {
   place-items: center;
   min-height: 110px;
   padding: 18px;
-  border: 1px dashed #dce2d7;
+  border: 1px dashed #d7d9e2;
   text-align: center;
 }
 
@@ -478,16 +478,16 @@ table {
 th,
 td {
   padding: 12px 14px;
-  border-bottom: 1px solid #edf0e9;
-  color: #4d5e53;
-  font-size: 13px;
+  border-bottom: 1px solid #e9eaf0;
+  color: #40496b;
+  font-size: 14px;
   text-align: left;
 }
 
 th {
   color: var(--muted);
-  background: #f7f8f5;
-  font-size: 12px;
+  background: #f5f6f8;
+  font-size: 14px;
   font-weight: 600;
 }
 

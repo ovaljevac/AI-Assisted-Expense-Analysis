@@ -1,18 +1,34 @@
 @import './styles/dashboard.css';
+/*
+ * Ledger & marker: cool paper, blue-black ink, a highlighter for what needs attention
+ * and a red pen for corrections. The marker is the one loud element; use it only for
+ * things the user should look at (active place, AI findings, anomalies).
+ */
 :root {
-  --font: 'Segoe UI', Inter, Arial, sans-serif;
-  --canvas: #f6f7f3;
+  --font: 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --canvas: #f2f4f7;
   --surface: #fff;
-  --soft: #f0f3ed;
-  --ink: #24352e;
-  --muted: #788279;
-  --line: #e4e8e0;
-  --accent: #32634d;
-  --accent-hover: #244d3c;
-  --accent-soft: #edf3e7;
-  --sage: #d9e9c4;
-  --danger: #ab5a4a;
-  --danger-soft: #faf0ed;
+  --soft: #eceff5;
+  --ink: #141a33;
+  --muted: #5f6680;
+  --line: #dde2ea;
+  --rule: #c9d0dd;
+  --accent: #2a3a9c;
+  --accent-hover: #1e2b78;
+  --accent-soft: #e8ebf8;
+  --sage: #c2c9ee;
+  --marker: #ffe14d;
+  --marker-soft: #fff4b8;
+  --margin-rule: #e8a29b;
+  --danger: #c2362b;
+  --danger-soft: #fbeceb;
+  --positive: #1d7a55;
+  --marker-stroke: linear-gradient(
+    100deg,
+    transparent 0 2%,
+    var(--marker) 4% 96%,
+    transparent 98%
+  );
 }
 * {
   box-sizing: border-box;
@@ -25,7 +41,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -63,12 +79,12 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #a7bf93;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 ::selection {
-  background: #d9e9c4;
-  color: #24352e;
+  background: var(--marker);
+  color: var(--ink);
 }
 app-root
   .app-shell
@@ -112,29 +128,29 @@ app-root
   align-items: flex-start;
 }
 app-root .app-shell .workspace main h1 {
-  font-size: 30px;
-  line-height: 1.2;
-  font-weight: 550;
-  letter-spacing: -1px;
+  font-size: 34px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   color: var(--ink);
   margin: 0 0 9px;
 }
 app-root .app-shell .workspace main h2 {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 app-root .app-shell .workspace main .eyebrow {
   color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.7px;
-  margin: 0 0 9px;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  text-transform: none;
 }
 app-root .app-shell .workspace main :is(.lead, .subtitle) {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.7;
   color: var(--muted);
@@ -147,7 +163,7 @@ app-root
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  box-shadow: 0 2px 3px #24352e02;
+  box-shadow: 0 2px 3px #21263802;
   padding: 24px;
   min-width: 0;
 }
@@ -169,27 +185,27 @@ app-root .app-shell .workspace main .form-grid {
 }
 app-root .app-shell .workspace main :is(label, .form-group label) {
   font-weight: 550;
-  font-size: 11px;
-  color: #4d5e53;
+  font-size: 13px;
+  color: #40496b;
 }
 app-root
   .app-shell
   .workspace
   main
   :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
-  border: 1px solid #dce2d7;
+  border: 1px solid #d7d9e2;
   border-radius: 7px;
   box-shadow: none;
   background: #fff;
   color: var(--ink);
   padding: 11px 12px;
-  font-size: 12px;
+  font-size: 14px;
   min-height: 42px;
   max-width: 100%;
 }
 app-root .app-shell .workspace main :is(input, select, textarea):focus {
-  border-color: #9ab38d;
-  box-shadow: 0 0 0 3px #eff3e9;
+  border-color: #8892b8;
+  box-shadow: 0 0 0 3px #e9ebf3;
   outline: none;
 }
 app-root .app-shell .workspace main :is(input[type='checkbox'], input[type='radio']) {
@@ -201,7 +217,7 @@ app-root
   .workspace
   main
   :is(button, .primary-button, .primary-action, .secondary-action, .admin-button) {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 550;
   border-radius: 7px;
   box-shadow: none;
@@ -252,8 +268,8 @@ app-root
     .compare-action
   ) {
   background: #fff;
-  border: 1px solid #dce2d7;
-  color: #4d5e53;
+  border: 1px solid #d7d9e2;
+  color: #40496b;
   padding: 9px 14px;
 }
 app-root
@@ -268,7 +284,7 @@ app-root
     .btn-ai-suggestion
   ):hover:not(:disabled) {
   background: var(--soft);
-  border-color: #c8d1c2;
+  border-color: #bcc1d7;
 }
 app-root .app-shell .workspace main :is(.filter-panel, .filter-bar, .filters) {
   gap: 16px;
@@ -287,16 +303,16 @@ app-root
 app-root .app-shell .workspace main table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
-  color: #4d5e53;
+  font-size: 13px;
+  color: #40496b;
 }
 app-root .app-shell .workspace main th {
-  background: #f7f8f5;
-  color: #859080;
+  background: var(--surface);
+  color: var(--muted);
   text-align: left;
-  font-size: 9px;
-  letter-spacing: 0.65px;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
   font-weight: 600;
   padding: 14px 16px;
   border-bottom: 1px solid var(--line);
@@ -304,7 +320,7 @@ app-root .app-shell .workspace main th {
 }
 app-root .app-shell .workspace main td {
   padding: 16px;
-  border-bottom: 1px solid #edf0e9;
+  border-bottom: 1px solid #e9eaf0;
   vertical-align: middle;
   font-weight: 400;
 }
@@ -312,7 +328,7 @@ app-root .app-shell .workspace main tr:last-child td {
   border-bottom: 0;
 }
 app-root .app-shell .workspace main tbody tr:hover {
-  background: #fafbf8;
+  background: #f8f9fb;
 }
 app-root
   .app-shell
@@ -320,7 +336,7 @@ app-root
   main
   :is(.badge, .status-badge, .priority-pill, .severity-badge, .budget-status) {
   font-weight: 550;
-  font-size: 9px;
+  font-size: 12px;
   border-radius: 5px;
   padding: 5px 8px;
   letter-spacing: 0.15px;
@@ -333,7 +349,7 @@ app-root .app-shell .workspace main :is(.metric-card, .summary-card, .stat-card)
   padding: 22px;
 }
 app-root .app-shell .workspace main .metric-card span {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
 }
@@ -344,19 +360,19 @@ app-root .app-shell .workspace main .metric-card strong {
   color: var(--ink);
 }
 app-root .app-shell .workspace main .metric-card small {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--muted);
 }
 app-root .app-shell .workspace main :is(.notice, .alert, .success, .error) {
   border-radius: 8px;
   font-weight: 450;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 app-root .app-shell .workspace main :is(.empty-state, .table-empty-state) {
-  background: #fafbf8;
-  border: 1px dashed #dce3d6;
+  background: #f8f9fb;
+  border: 1px dashed #d6d9e3;
   border-radius: 9px;
   box-shadow: none;
   padding: 30px 20px;
@@ -364,11 +380,11 @@ app-root .app-shell .workspace main :is(.empty-state, .table-empty-state) {
 }
 app-root .app-shell .workspace main .empty-state strong {
   font-weight: 550;
-  color: #657660;
-  font-size: 12px;
+  color: #505b86;
+  font-size: 14px;
 }
 app-root .app-shell .workspace main .empty-state p {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--muted);
 }
@@ -377,7 +393,7 @@ app-root .app-shell .workspace main .header-actions {
   flex-wrap: wrap;
 }
 app-root .app-shell .workspace main .section-heading p {
-  font-size: 11px;
+  font-size: 13px;
   margin: 6px 0 0;
   color: var(--muted);
 }
@@ -397,12 +413,12 @@ app-root .app-shell .workspace main :is(.segmented-control, .filter-row) button 
 app-root .app-shell .workspace main :is(.segmented-control, .filter-row) button.active {
   background: white;
   color: var(--accent);
-  box-shadow: 0 1px 4px #25392b0a;
+  box-shadow: 0 1px 4px #23283b0a;
 }
 app-root .app-shell .workspace main .upload-box {
-  border: 1px dashed #aabc9c;
+  border: 1px dashed #97a0c1;
   border-radius: 10px;
-  background: #f6f8f1;
+  background: #f1f2f8;
   padding: 48px 24px;
 }
 app-root .app-shell .workspace main .import-step h2 {
@@ -416,7 +432,7 @@ app-root .app-shell .workspace main .import-header {
 app-root .app-shell .workspace main .step-indicator {
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 11px;
+  font-size: 13px;
   border-radius: 6px;
   padding: 6px 11px;
   display: inline-block;
@@ -429,24 +445,24 @@ app-root .app-shell .workspace main .notification-item {
   padding: 16px;
 }
 app-root .app-shell .workspace main .notification-item.active {
-  border-color: #9fbb8b;
-  background: #f6f9f1;
+  border-color: #8b95bb;
+  background: #f1f3f9;
 }
 app-root .app-shell .workspace main .item-title {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 app-root .app-shell .workspace main .item-summary {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--muted);
 }
 app-root .app-shell .workspace main .item-meta {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
 }
 app-root .app-shell .workspace main :is(.modal-overlay, .dialog-overlay) {
-  background: #152c2559;
+  background: #151a2c59;
   backdrop-filter: blur(5px);
   z-index: 70;
   padding: 20px;
@@ -454,7 +470,7 @@ app-root .app-shell .workspace main :is(.modal-overlay, .dialog-overlay) {
 app-root .app-shell .workspace main :is(.modal-card, .modal-content, .dialog-container) {
   border-radius: 14px;
   border: 1px solid var(--line);
-  box-shadow: 0 30px 100px #132e2826;
+  box-shadow: 0 30px 100px #13182e26;
   max-height: calc(100dvh - 40px);
   overflow: auto;
   background: #fff;
@@ -623,7 +639,7 @@ app-home .table-action.danger {
   }
 }
 app-root .app-shell .workspace main .status-pill {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   padding: 5px 8px;
   background: #f7f2e6;
@@ -635,9 +651,9 @@ app-root .app-shell .workspace main .status-pill.status-anomalija {
   color: var(--danger);
 }
 app-root .app-shell .workspace main .btn-chat-table {
-  background: #f3f6ed;
-  color: #6d835a;
-  border-color: #e2e9d8;
+  background: #edeff6;
+  color: #535e8a;
+  border-color: #d8dbe9;
 }
 app-data-overview .data-tabs {
   display: flex;
@@ -653,7 +669,7 @@ app-data-overview .data-tabs button {
   background: transparent;
   padding: 0 0 16px;
   color: var(--muted);
-  font-size: 11px !important;
+  font-size: 13px !important;
 }
 app-data-overview .data-tabs button.selected {
   color: var(--accent);
@@ -666,4 +682,30 @@ app-data-overview .data-tabs button.selected:after {
   left: 0;
   right: 0;
   background: var(--accent);
+}
+
+/* Page eyebrows repeat the breadcrumb in the top bar. */
+app-root
+  .app-shell
+  .workspace
+  main
+  :is(
+    .dashboard-header,
+    .expenses-header,
+    .budget-header,
+    .reports-header,
+    .overview-header,
+    .notifications-header,
+    .import-header
+  )
+  > div:first-child
+  > .eyebrow {
+  display: none;
+}
+/* Ledger ruling: the header row sits on a double rule, like a printed ledger. */
+app-root .app-shell .workspace main thead th {
+  border-bottom: 3px double var(--rule);
+}
+app-root .app-shell .workspace main td {
+  font-size: 14px;
 }

@@ -20,7 +20,7 @@
 }
 
 .form-card {
-  background: linear-gradient(135deg, rgba(23, 105, 255, 0.05), transparent 34%), #ffffff;
+  background: linear-gradient(135deg, rgba(42, 58, 156, 0.05), transparent 34%), #ffffff;
 }
 
 .eyebrow,
@@ -33,9 +33,9 @@ p {
 .eyebrow {
   margin-bottom: 6px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 h1 {
@@ -75,7 +75,7 @@ h2 {
   gap: 7px;
   min-height: 98px;
   padding: 12px;
-  border: 1px solid #edf0e9;
+  border: 1px solid #e9eaf0;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.78);
 }
@@ -85,8 +85,8 @@ h2 {
 }
 
 label {
-  color: #4d5e53;
-  font-size: 13px;
+  color: #40496b;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -96,9 +96,9 @@ textarea {
   width: 100%;
   min-height: 42px;
   padding: 10px 12px;
-  border: 1px solid #dce2d7;
+  border: 1px solid #d7d9e2;
   border-radius: 8px;
-  background: #fafbf8;
+  background: #f8f9fb;
   color: var(--ink);
   transition:
     border-color 0.18s ease,
@@ -152,7 +152,7 @@ textarea:focus {
   outline: none;
   border-color: var(--accent);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(23, 105, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(42, 58, 156, 0.1);
 }
 
 small,
@@ -177,8 +177,8 @@ small,
 }
 
 .messages .success {
-  background: #eef5e9;
-  border: 1px solid #abefc6;
+  background: #e9ebf5;
+  border: 1px solid #b2bde9;
 }
 
 .messages .error {
@@ -212,9 +212,9 @@ button:disabled {
 .btn-cancel,
 .btn-refresh,
 .btn-cancel-modal {
-  color: #4d5e53;
+  color: #40496b;
   background: #ffffff;
-  border: 1px solid #dce2d7;
+  border: 1px solid #d7d9e2;
 }
 
 .list-card {
@@ -239,10 +239,10 @@ td {
 
 th {
   color: var(--muted);
-  background: #f7f8f5;
-  font-size: 12px;
+  background: #f5f6f8;
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .actions-cell {
@@ -254,7 +254,7 @@ th {
 .btn-delete-table {
   min-height: 34px;
   padding: 7px 10px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .btn-edit-table {
@@ -266,10 +266,10 @@ th {
   display: inline-block;
   padding: 3px 8px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  background: #ecfdf5;
-  color: #065f46;
+  background: #eff1fa;
+  color: #17224e;
 }
 
 .status-pill.status-anomalija {
@@ -282,7 +282,7 @@ th {
   margin-left: 6px;
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   background: #fef2f2;
   color: #b91c1c;
@@ -346,18 +346,18 @@ th {
 .btn-chat-table {
   min-height: 34px;
   padding: 5px 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid #dce6d1;
+  border: 1px solid #d1d5e6;
   border-radius: 6px;
   cursor: pointer;
   position: relative;
 }
 
 .btn-chat-table:hover {
-  background: #edf3e7;
+  background: var(--accent-soft);
 }
 
 .unread-badge {
@@ -366,7 +366,7 @@ th {
   right: -6px;
   background: #b77765;
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   width: 18px;
   height: 18px;
@@ -436,18 +436,18 @@ th {
 }
 
 .chat-message-header strong {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink);
 }
 
 .chat-message-time {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .chat-message-text {
   font-size: 14px;
-  color: #4d5e53;
+  color: #40496b;
   line-height: 1.4;
 }
 
@@ -524,7 +524,7 @@ th {
 .warning-intro {
   margin: 0 0 12px 0;
   color: #78350f;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -546,8 +546,8 @@ th {
 }
 
 .warning-item.warning-LOW {
-  border-left-color: #10b981;
-  background: #ecfdf5;
+  border-left-color: #2d439c;
+  background: #eff1fa;
 }
 
 .warning-header {
@@ -559,7 +559,7 @@ th {
 
 .warning-type {
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   color: #1f2937;
 }
 
@@ -567,9 +567,9 @@ th {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .severity-HIGH {
@@ -583,14 +583,14 @@ th {
 }
 
 .severity-LOW {
-  background: #d1fae5;
-  color: #065f46;
+  background: #d9def2;
+  color: #17224e;
 }
 
 .warning-message {
   margin: 0;
-  color: #4d5e53;
-  font-size: 13px;
+  color: #40496b;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -605,7 +605,7 @@ th {
   background: var(--accent);
   color: white;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 14px;
   min-height: auto;
 }
 

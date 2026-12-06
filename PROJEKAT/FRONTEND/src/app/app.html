@@ -21,7 +21,7 @@
       <div><strong>Radni prostor</strong><small>Analiza troškova uz AI</small></div>
     </div>
     @if (isAuthenticated) {
-      <p class="nav-caption">RADNI PROSTOR</p>
+      <p class="nav-caption">Radni prostor</p>
       <nav class="side-nav" aria-label="Glavna navigacija">
         @for (item of navigation; track item.path) {
           @if (canAccessNavigation(item.roles)) {
@@ -38,7 +38,7 @@
         }
       </nav>
       @if (canOpenNotifications) {
-        <p class="nav-caption secondary-caption">PRAĆENJE</p>
+        <p class="nav-caption secondary-caption">Praćenje</p>
         <nav class="side-nav" aria-label="Praćenje">
           <a
             routerLink="/notifikacije"
